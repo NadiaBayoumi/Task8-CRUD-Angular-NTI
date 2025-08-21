@@ -1,0 +1,35 @@
+<h1>Simple CRUDS Application</h1>
+<h3>By: Nadia Bayoumi</h3>
+
+<form (ngSubmit)="saveEntry()" #f="ngForm" novalidate>
+  <input name="name" [(ngModel)]="name" placeholder="Name" required>
+  <input name="description" [(ngModel)]="description" placeholder="Description" required>
+  <input name="category" [(ngModel)]="category" placeholder="Category" required>
+  <button type="submit">Save</button>
+</form>
+
+<input name="search" placeholder="Search..." [(ngModel)]="searchQuery" style="margin-top:10px; width:100%; padding:12px;">
+
+<table border="1" style="margin-top:15px; width:100%;">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Name</th>
+      <th>Description</th>
+      <th>Category</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entry of filteredEntries; let i = index">
+      <td>{{ i + 1 }}</td>
+      <td>{{ entry.name }}</td>
+      <td>{{ entry.description }}</td>
+      <td>{{ entry.category }}</td>
+      <td>
+        <button type="button" class="action-btn add-btn" (click)="duplicateEntry(entry)">Add</button>
+        <button type="button" class="action-btn delete-btn" (click)="deleteEntry(entry)">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
